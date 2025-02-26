@@ -1,4 +1,7 @@
 # Using cluster resources with SLURM
+
+`dask_jobqueue` allows you to run your dask computations on a cluster, through a job scheduler such as SLURM. All you need to do is to add some code in the beginning to setup the basic job information such as the number of cores and memory, and then call `cluster.scale(num_jobs)` to submit the job.
+
 ```python
 from dask.distributed import Client
 from dask_jobqueue import SLURMCluster
@@ -13,7 +16,13 @@ client = Client(cluster)
 # Now, your computations below are done using the requested node!
 ```
 
-See [Example notebook](https://nbviewer.org/urls/tigress-web.princeton.edu/~sm69/dask_example.ipynb).
+See [Example notebook](https://nbviewer.org/urls/tigress-web.princeton.edu/~sm69/dask_example.ipynb) for basic usage.
+
+`SLURMCluster` is designed in such a way that a single SLURM (or PBS, etc) job can only allocate a single node. **However, this does not mean you can only run single-node computations.** For example, if you setup `SLURMCluster(cores=96)` to fill an entire node (per job) and then launch two jobs via `cluster.scale(2)`, those different jobs will coordinate with each other such that your calculations uses all 96x2 = 192 cores in the two nodes.
+
+Sometimes, the SLURM cluster is configured in a way that it prioritize a large single job rather than many small jobs. In this case, you may want to use `SLURMRunner` which allows to submit multi-node job. An example script using `SLURMRunner` can be found in [this link](https://github.com/sanghyukmoon/pyathena_extensions/blob/main/core_formation/do_tasks.py). See also [Dask-Jobqueue documentation](https://jobqueue.dask.org/en/latest/index.html) for more details.
+
+In general, you would want to use `SLURMCluster` in an interactive jupyter notebook session, whereas you may find `SLURMRunner` more useful for submitting batch jobs.
 
 For more information, see [Dask-Jobqueue documentation](https://jobqueue.dask.org/en/latest/index.html).
 
