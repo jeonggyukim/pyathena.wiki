@@ -1,3 +1,9 @@
+# Installation
+
+You may need to install `dask` and `dask-jobqueue` following
+* https://docs.dask.org/en/stable/install.html
+* https://jobqueue.dask.org/en/latest/install.html
+
 # Using cluster resources with SLURM
 
 `dask_jobqueue` allows you to run your dask computations on a cluster, through a job scheduler such as SLURM. All you need to do is to add some code in the beginning to setup the basic job information such as the number of cores and memory, and then call `cluster.scale(num_jobs)` to submit the job.
