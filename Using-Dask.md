@@ -22,7 +22,7 @@ client = Client(cluster)
 # Now, your computations below are done using the requested node!
 ```
 
-See [Example notebook](https://nbviewer.org/urls/tigress-web.princeton.edu/~sm69/dask_example.ipynb) for basic usage.
+See [Example notebook](https://github.com/jeonggyukim/pyathena/blob/master/notebook/dask_example.ipynb) for basic usage.
 
 `SLURMCluster` is designed in such a way that a single SLURM (or PBS, etc) job can only allocate a single node. **However, this does not mean you can only run single-node computations.** For example, if you setup `SLURMCluster(cores=96)` to fill an entire node (per job) and then launch two jobs via `cluster.scale(2)`, those different jobs will coordinate with each other such that your calculations uses all 96x2 = 192 cores in the two nodes.
 
@@ -35,8 +35,8 @@ For more information, see [Dask-Jobqueue documentation](https://jobqueue.dask.or
 # Using Dask Dashboard
 [Dask dashboard](https://docs.dask.org/en/latest/dashboard.html) is extremely useful for monitoring the currently running processes.
 
-The screenshot below shows an example Dashboard diagnostics associated with [Example notebook](https://nbviewer.org/urls/tigress-web.princeton.edu/~sm69/dask_example.ipynb). Each row represents a *thread* (32 threads in this example), executing various *tasks* (colored rectangles) from left to right. Note that all 32 threads run in parallel.  
+The screenshot below shows an example Dashboard diagnostics associated with [Example notebook](https://github.com/jeonggyukim/pyathena/blob/master/notebook/dask_example.ipynb). Each row represents a *thread* (32 threads in this example), executing various *tasks* (colored rectangles) from left to right. Note that all 32 threads run in parallel.  
 
 ![dashboard_example](https://github.com/user-attachments/assets/c5fc96c1-65cf-4f42-8273-64e5c5ee5bbf)
 
-See [Example notebook](https://nbviewer.org/urls/tigress-web.princeton.edu/~sm69/dask_example.ipynb) for how to use the dask dashboard.
+See [Example notebook](https://github.com/jeonggyukim/pyathena/blob/master/notebook/dask_example.ipynb) for how to use the dask dashboard.
